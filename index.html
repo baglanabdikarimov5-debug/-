@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Пайыз — Интерактивті гид (6-сынып)</title>
+
+<style>
+/* =====================================================
+   АКАДЕМИЯЛЫҚ ТАҚЫРЫП №5
+===================================================== */
+
+:root{
+--primary:#23395d;
+--secondary:#2f4f6f;
+--accent:#28c7d9;
+--success:#5cb85c;
+--danger:#d9534f;
+--bg:#f5f7fa;
+--card:#ffffff;
+--text:#222;
+--border:#d8dee6;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,Tahoma,sans-serif;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+line-height:1.6;
+}
+
+header{
+background:var(--primary);
+color:white;
+padding:30px;
+text-align:center;
+}
+
+header h1{
+font-size:2rem;
+margin-bottom:10px;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px;
+background:white;
+border-bottom:1px solid var(--border);
+position:sticky;
+top:0;
+z-index:100;
+}
+
+.nav__buttons{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+}
+
+button{
+cursor:pointer;
+border:none;
+padding:10px 16px;
+border-radius:8px;
+background:var(--accent);
+color:white;
+font-weight:600;
+transition:.3s;
+}
+
+button:hover{
+opacity:.9;
+transform:translateY(-2px);
+}
+
+main{
+max-width:1200px;
+margin:auto;
+padding:20px;
+}
+
+section{
+margin-bottom:35px;
+}
+
+.section-title{
+color:var(--primary);
+margin-bottom:15px;
+border-left:6px solid var(--accent);
+padding-left:10px;
+}
+
+.tag{
+display:inline-block;
+padding:5px 10px;
+background:var(--accent);
+color:white;
+border-radius:20px;
+margin:4px;
+font-size:.9rem;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:20px;
+}
+
+.card{
+background:var(--card);
+padding:20px;
+border-radius:12px;
+box-shadow:0 3px 10px rgba(0,0,0,.08);
+border:1px solid var(--border);
+}
+
+.card h3{
+color:var(--primary);
+margin-bottom:10px;
+}
+
+.lab{
+background:white;
+padding:20px;
+border-radius:12px;
+box-shadow:0 3px 10px rgba(0,0,0,.08);
+}
+
+.range-box{
+margin:15px 0;
+}
+
+.range-value{
+font-size:1.2rem;
+font-weight:bold;
+color:var(--primary);
+}
+
+svg{
+width:100%;
+max-width:400px;
+display:block;
+margin:auto;
+}
+
+.example{
+background:#eef8ff;
+border-left:5px solid var(--accent);
+padding:15px;
+margin:10px 0;
+border-radius:8px;
+}
+
+aside{
+background:#fff9e8;
+padding:20px;
+border-left:6px solid orange;
+border-radius:10px;
+}
+
+.task{
+background:white;
+padding:15px;
+margin-bottom:15px;
+border-radius:10px;
+border:1px solid var(--border);
+}
+
+.task input{
+width:120px;
+padding:8px;
+margin:10px 0;
+}
+
+.feedback{
+display:none;
+padding:10px;
+border-radius:6px;
+margin-top:10px;
+}
+
+.success{
+background:#e7f8e7;
+color:#176317;
+display:block;
+}
+
+.error{
+background:#ffe8e8;
+color:#8b1e1e;
+display:block;
+}
+
+footer{
+background:var(--primary);
+color:white;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+
+math{
+font-size:1.1rem;
+}
+
+/* ==========================
+   PRINT MODE
+========================== */
+
+@media print{
+
+button,
+input,
+nav{
+display:none !important;
+}
+
+body{
+background:white;
+color:black;
+}
+
+.card,
+.lab,
+.task,
+aside{
+box-shadow:none;
+background:white;
+border:1px solid #ccc;
+}
+
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1 data-i18n="title">Пайыз</h1>
+<p data-i18n="subtitle">6-сынып математикасы бойынша интерактивті гид</p>
+</header>
+
+<nav>
+<div class="nav__buttons">
+<button onclick="setLanguage('kk')">🇰🇿 Қазақша</button>
+<button onclick="setLanguage('ru')">🇷🇺 Русский</button>
+</div>
+
+<div>
+<button onclick="window.print()" data-i18n="pdf">PDF жүктеу</button>
+</div>
+</nav>
+
+<main>
+
+<!-- КІРІСПЕ -->
+
+<section>
+<h2 class="section-title" data-i18n="introTitle">Кіріспе</h2>
+
+<p data-i18n="introText">
+Пайыз күнделікті өмірде өте маңызды. Дүкендегі жеңілдіктерді, банктегі өсімді,
+емтихан нәтижелерін және статистиканы түсіну үшін пайызды білу қажет.
+</p>
+
+<div style="margin-top:10px;">
+<span class="tag">Жеңілдік</span>
+<span class="tag">Баға</span>
+<span class="tag">Статистика</span>
+<span class="tag">Банк</span>
+<span class="tag">Бағалау</span>
+</div>
+</section>
+
+<!-- ТЕОРИЯ -->
+
+<section>
+<h2 class="section-title" data-i18n="theoryTitle">Теория</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3 data-i18n="card1">Пайыз дегеніміз не?</h3>
+
+<p data-i18n="card1text">
+Пайыз — жүзден бір бөлік.
+</p>
+
+<math>
+<mrow>
+<mn>1</mn>
+<mo>%</mo>
+<mo>=</mo>
+<mfrac>
+<mn>1</mn>
+<mn>100</mn>
+</mfrac>
+</mrow>
+</math>
+</div>
+
+<div class="card">
+<h3 data-i18n="card2">Пайызды бөлшекке айналдыру</h3>
+
+<math>
+<mrow>
+<mn>25</mn>
+<mo>%</mo>
+<mo>=</mo>
+<mfrac>
+<mn>25</mn>
+<mn>100</mn>
+</mfrac>
+<mo>=</mo>
+<mfrac>
+<mn>1</mn>
+<mn>4</mn>
+</mfrac>
+</mrow>
+</math>
+</div>
+
+<div class="card">
+<h3 data-i18n="card3">Санды пайызға айналдыру</h3>
+
+<math>
+<mrow>
+<mfrac>
+<mn>15</mn>
+<mn>100</mn>
+</mfrac>
+<mo>=</mo>
+<mn>15</mn>
+<mo>%</mo>
+</mrow>
+</math>
+</div>
+
+<div class="card">
+<h3 data-i18n="card4">Пайызды табу формуласы</h3>
+
+<math>
+<mrow>
+<mi>Пайыз</mi>
+<mo>=</mo>
+<mfrac>
+<mi>Бөлік</mi>
+<mi>Бүтін</mi>
+</mfrac>
+<mo>×</mo>
+<mn>100</mn>
+</mrow>
+</math>
+</div>
+
+</div>
+</section>
+
+<!-- ЛАБОРАТОРИЯ -->
+
+<section>
+<h2 class="section-title" data-i18n="labTitle">Интерактивті зертхана</h2>
+
+<div class="lab">
+
+<p data-i18n="labText">
+Төмендегі сырғытпаны жылжытып, пайыздың қалай өзгеретінін бақылаңыз.
+</p>
+
+<div class="range-box">
+<input type="range" min="0" max="100" value="25" id="percentRange">
+</div>
+
+<p>
+<span data-i18n="percentLabel">Пайыз:</span>
+<span id="percentValue" class="range-value">25%</span>
+</p>
+
+<svg viewBox="0 0 220 220">
+
+<circle
+cx="110"
+cy="110"
+r="80"
+stroke="#e0e0e0"
+stroke-width="20"
+fill="none"></circle>
+
+<circle
+id="progressCircle"
+cx="110"
+cy="110"
+r="80"
+stroke="#28c7d9"
+stroke-width="20"
+fill="none"
+stroke-linecap="round"
+transform="rotate(-90 110 110)"
+stroke-dasharray="502"
+stroke-dashoffset="376">
+</circle>
+
+<text
+id="svgText"
+x="110"
+y="120"
+font-size="28"
+text-anchor="middle"
+fill="#23395d">
+25%
+</text>
+
+</svg>
+
+</div>
+</section>
+
+<!-- МЫСАЛДАР -->
+
+<section>
+<h2 class="section-title" data-i18n="exampleTitle">Мысалдарды талдау</h2>
+
+<div class="example">
+<strong>1.</strong>
+100 теңгенің 20%-ы қанша?
+
+<br><br>
+
+<ins>20% = 20/100</ins>
+
+<br>
+
+100 × 20/100 = 20
+
+<br><br>
+
+<strong>Жауабы: 20</strong>
+</div>
+
+<div class="example">
+<strong>2.</strong>
+200 оқушының 25%-ы спортпен айналысады.
+
+<br><br>
+
+200 × 25/100 = 50
+
+<br><br>
+
+<strong>Жауабы: 50 оқушы</strong>
+</div>
+
+</section>
+
+<!-- ТРЕНАЖЕР -->
+
+<section>
+
+<h2 class="section-title" data-i18n="trainerTitle">
+Интерактивті тренажер
+</h2>
+
+<div id="tasks"></div>
+
+</section>
+
+<!-- ЛОВУШКАЛАР -->
+
+<aside>
+
+<h2 data-i18n="tipsTitle">Маңызды ескертулер</h2>
+
+<ul>
+<li data-i18n="tip1">1% = 1/100 екенін ұмытпаңыз.</li>
+<li data-i18n="tip2">Пайызды есептегенде алдымен 100-ге бөлеміз.</li>
+<li data-i18n="tip3">50% — жартысы екенін есте сақтаңыз.</li>
+<li data-i18n="tip4">25% — төрттен бірі.</li>
+</ul>
+
+</aside>
+
+<!-- ҚОРЫТЫНДЫ -->
+
+<section>
+
+<h2 class="section-title" data-i18n="summaryTitle">
+Қорытынды
+</h2>
+
+<p data-i18n="summaryText">
+Пайыз — бүтіннің жүзден бір бөлігі. Пайыздарды бөлшекке,
+ондық бөлшекке және керісінше түрлендіруді үйрену күнделікті
+өмірдегі көптеген есептерді шығаруға көмектеседі.
+</p>
+
+</section>
+
+</main>
+
+<footer>
+© 2026 — Интерактивті математика гиді
+</footer>
+
+<script>
+
+/* ==========================================
+   АУДАРМА СӨЗДІГІ
+========================================== */
+
+const translations = {
+
+kk:{
+title:"Пайыз",
+subtitle:"6-сынып математикасы бойынша интерактивті гид",
+pdf:"PDF жүктеу",
+introTitle:"Кіріспе",
+introText:"Пайыз күнделікті өмірде өте маңызды. Дүкендегі жеңілдіктерді, банктегі өсімді, емтихан нәтижелерін және статистиканы түсіну үшін пайызды білу қажет.",
+theoryTitle:"Теория",
+card1:"Пайыз дегеніміз не?",
+card1text:"Пайыз — жүзден бір бөлік.",
+card2:"Пайызды бөлшекке айналдыру",
+card3:"Санды пайызға айналдыру",
+card4:"Пайызды табу формуласы",
+labTitle:"Интерактивті зертхана",
+labText:"Төмендегі сырғытпаны жылжытып, пайыздың қалай өзгеретінін бақылаңыз.",
+percentLabel:"Пайыз:",
+exampleTitle:"Мысалдарды талдау",
+trainerTitle:"Интерактивті тренажер",
+tipsTitle:"Маңызды ескертулер",
+tip1:"1% = 1/100 екенін ұмытпаңыз.",
+tip2:"Пайызды есептегенде алдымен 100-ге бөлеміз.",
+tip3:"50% — жартысы.",
+tip4:"25% — төрттен бірі.",
+summaryTitle:"Қорытынды",
+summaryText:"Пайыз — бүтіннің жүзден бір бөлігі."
+},
+
+ru:{
+title:"Проценты",
+subtitle:"Интерактивный гид по математике для 6 класса",
+pdf:"Скачать PDF",
+introTitle:"Введение",
+introText:"Проценты используются в скидках, статистике, банковских расчетах и оценках.",
+theoryTitle:"Теория",
+card1:"Что такое процент?",
+card1text:"Процент — это одна сотая часть.",
+card2:"Преобразование процентов в дробь",
+card3:"Преобразование числа в проценты",
+card4:"Формула нахождения процента",
+labTitle:"Интерактивная лаборатория",
+labText:"Передвигайте ползунок и наблюдайте изменение процента.",
+percentLabel:"Процент:",
+exampleTitle:"Разбор примеров",
+trainerTitle:"Тренажер",
+tipsTitle:"Важные моменты",
+tip1:"Помните: 1% = 1/100.",
+tip2:"Сначала делим на 100.",
+tip3:"50% — половина.",
+tip4:"25% — четверть.",
+summaryTitle:"Итоги",
+summaryText:"Процент — это одна сотая часть целого."
+}
+
+};
+
+function setLanguage(lang){
+
+document.querySelectorAll("[data-i18n]").forEach(el=>{
+
+const key=el.dataset.i18n;
+
+if(translations[lang][key]){
+el.textContent=translations[lang][key];
+}
+
+});
+
+}
+
+/* ==========================================
+   SVG ПРОЦЕНТ ВИЗУАЛИЗАЦИЯСЫ
+========================================== */
+
+const range=document.getElementById("percentRange");
+const value=document.getElementById("percentValue");
+const circle=document.getElementById("progressCircle");
+const svgText=document.getElementById("svgText");
+
+const circumference=502;
+
+range.addEventListener("input",()=>{
+
+const p=range.value;
+
+value.textContent=p+"%";
+svgText.textContent=p+"%";
+
+const offset=circumference-(p/100)*circumference;
+
+circle.style.strokeDashoffset=offset;
+
+});
+
+/* ==========================================
+   10 ЕСЕП
+========================================== */
+
+const questions=[
+
+"100 санының 10%-ы",
+"200 санының 25%-ы",
+"300 санының 50%-ы",
+"400 санының 5%-ы",
+"80 санының 50%-ы",
+"60 санының 10%-ы",
+"500 санының 20%-ы",
+"1000 санының 1%-ы",
+"120 санының 25%-ы",
+"90 санының 10%-ы"
+
+];
+
+const answers=[
+"10",
+"50",
+"150",
+"20",
+"40",
+"6",
+"100",
+"10",
+"30",
+"9"
+];
+
+const tasks=document.getElementById("tasks");
+
+questions.forEach((q,i)=>{
+
+tasks.innerHTML+=`
+<div class="task">
+
+<p><strong>${i+1}.</strong> ${q}</p>
+
+<input id="ans${i}" type="text">
+
+<button onclick="checkAnswer(${i})">
+Тексеру
+</button>
+
+<div id="fb${i}" class="feedback"></div>
+
+</div>
+`;
+
+});
+
+function checkAnswer(i){
+
+const val=document.getElementById("ans"+i)
+.value
+.trim();
+
+const fb=document.getElementById("fb"+i);
+
+if(val===answers[i]){
+
+fb.textContent="Дұрыс!";
+fb.className="feedback success";
+
+}
+else{
+
+fb.textContent="Қате. Қайта көріңіз.";
+fb.className="feedback error";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
